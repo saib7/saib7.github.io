@@ -1,0 +1,61 @@
+---
+import { identity, socials } from "../data/profile";
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+
+const links = socials.filter((s) => s.icon !== "email");
+---
+
+<Section
+  id="contact"
+  title="Contact"
+  subtitle="Open to research collaboration, AI engineering roles, and interesting problems."
+>
+  <div class="reveal grid gap-8 md:grid-cols-2">
+    <div class="space-y-4">
+      <a
+        href={`mailto:${identity.email}`}
+        class="inline-flex items-center gap-3 rounded-xl bg-teal-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-500"
+      >
+        <Icon name="email" class="h-5 w-5" />
+        {identity.email}
+      </a>
+
+      <div class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
+        <Icon name="phone" class="h-5 w-5 text-teal-600 dark:text-teal-400" />
+        <a href={`tel:${identity.phoneHref}`} class="transition-colors hover:text-teal-600 dark:hover:text-teal-400">
+          {identity.phone}
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
+        <Icon name="location" class="h-5 w-5 text-teal-600 dark:text-teal-400" />
+        {identity.location}
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-semibold tracking-widest text-slate-500 uppercase dark:text-slate-400">
+        Elsewhere
+      </h3>
+      <ul class="mt-4 space-y-3">
+        {
+          links.map((social) => (
+            <li>
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group inline-flex items-center gap-3 text-sm font-medium text-slate-600 transition-colors hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400"
+              >
+                <Icon name={social.icon} class="h-5 w-5 text-slate-400 transition-colors group-hover:text-teal-500 dark:text-slate-500" />
+                {social.label}
+                <Icon name="external" class="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</Section>

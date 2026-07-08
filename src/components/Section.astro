@@ -1,0 +1,23 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  subtitle?: string;
+  class?: string;
+}
+
+const { id, title, subtitle, class: className = "" } = Astro.props;
+---
+
+<section id={id} class={`scroll-mt-20 py-16 sm:py-20 ${className}`}>
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="reveal mb-10">
+      <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+        {title}
+      </h2>
+      {subtitle && <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-400">{subtitle}</p>}
+      <div class="mt-4 h-1 w-14 rounded-full bg-teal-500"></div>
+    </div>
+    <slot />
+  </div>
+</section>

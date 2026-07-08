@@ -1,0 +1,111 @@
+---
+import { publications, socials } from "../data/profile";
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+
+const scholar = socials.find((s) => s.icon === "scholar");
+---
+
+<Section
+  id="publications"
+  title="Publications & Research"
+  subtitle="Peer-reviewed research on applying large language models to medical informatics."
+  class="bg-slate-50 dark:bg-slate-900/40"
+>
+  <div class="space-y-6">
+    {
+      publications.map((pub) => (
+        <article
+          class={`reveal rounded-2xl border bg-white p-6 shadow-sm sm:p-8 dark:bg-slate-900 ${
+            pub.status === "published"
+              ? "border-teal-500/40 ring-1 ring-teal-500/20"
+              : "border-slate-200 dark:border-slate-800"
+          }`}
+        >
+          <div class="flex flex-wrap items-center gap-2">
+            {pub.status === "published" ? (
+              <span class="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700 dark:bg-teal-500/10 dark:text-teal-300">
+                {pub.venue}
+              </span>
+            ) : (
+              <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
+                In Preparation
+              </span>
+            )}
+            {pub.date && <span class="text-xs text-slate-500 dark:text-slate-400">{pub.date}</span>}
+            {pub.citation && (
+              <span class="text-xs text-slate-500 dark:text-slate-400">· {pub.citation}</span>
+            )}
+          </div>
+
+          <h3 class="mt-4 text-xl leading-snug font-semibold text-slate-900 dark:text-white">
+            {pub.url ? (
+              <a href={pub.url} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-teal-600 dark:hover:text-teal-400">
+                {pub.title}
+              </a>
+            ) : (
+              pub.title
+            )}
+          </h3>
+          <p class="mt-2 text-sm font-medium text-slate-500 dark:text-slate-400">{pub.authors}</p>
+          <p class="mt-4 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            {pub.summary}
+          </p>
+
+          {pub.metrics && (
+            <dl class="mt-6 grid max-w-xl grid-cols-3 gap-4">
+              {pub.metrics.map((metric) => (
+                <div class="rounded-xl bg-slate-50 p-3 text-center dark:bg-slate-800/60">
+                  <dt class="order-last mt-1 text-xs text-slate-500 dark:text-slate-400">{metric.label}</dt>
+                  <dd class="text-lg font-bold text-teal-600 dark:text-teal-400">{metric.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          {(pub.url || pub.doiUrl) && (
+            <div class="mt-6 flex flex-wrap items-center gap-4 text-sm font-semibold">
+              {pub.url && (
+                <a
+                  href={pub.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-teal-600 transition-colors hover:text-teal-500 dark:text-teal-400 dark:hover:text-teal-300"
+                >
+                  Read the paper <Icon name="external" class="h-4 w-4" />
+                </a>
+              )}
+              {pub.doiUrl && (
+                <a
+                  href={pub.doiUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-slate-500 transition-colors hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400"
+                >
+                  DOI: {pub.doi}
+                </a>
+              )}
+            </div>
+          )}
+        </article>
+      ))
+    }
+  </div>
+
+  {
+    scholar && (
+      <p class="reveal mt-8 text-sm text-slate-500 dark:text-slate-400">
+        Full citation record on{" "}
+        <a
+          href={scholar.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-teal-600 hover:text-teal-500 dark:text-teal-400 dark:hover:text-teal-300"
+        >
+          Google Scholar
+        </a>
+        .
+      </p>
+    )
+  }
+</Section>
